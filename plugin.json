@@ -1,0 +1,30 @@
+{
+  "id": "mir-monitor",
+  "name": "Monitor",
+  "version": "0.1.0",
+  "description": "站点/服务巡检插件：按各自间隔轮询 HTTP 监控项（状态码/包含/不包含/正则判定），仅在状态变化时通过事件通知 Mirai，附侧栏面板与 MCP 工具。",
+  "author": "MIR Community",
+  "main": "main.js",
+  "mainMain": "main-main.js",
+  "engines": {
+    "mir": ">=0.3.33"
+  },
+  "mcpServers": {
+    "monitor": {
+      "command": "node",
+      "args": [
+        "${pluginDir}/mcp-server.js"
+      ],
+      "env": {
+        "MIR_MONITOR_DATA_DIR": "${pluginDataDir}"
+      },
+      "enabled": true
+    }
+  },
+  "skills": [
+    "skills/monitor"
+  ],
+  "rules": [
+    "rules/AGENTS.md"
+  ]
+}
